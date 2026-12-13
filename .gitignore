@@ -1,0 +1,52 @@
+# Dependencies and generated build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+
+# Local secrets. Keep example templates in Git.
+.env
+.env.*
+!.env.example
+!.env.*.example
+backend/.env
+frontend/.env
+frontend/.env.*
+!.env.example
+!.env.*.example
+.npmrc
+**/.npmrc
+!.npmrc.example
+
+# Local deployment state and uploads
+.vercel/
+.render/
+uploads/
+
+# Logs, temporary files, editor state, and OS metadata
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Database exports and private key material
+*.dump
+*.bson
+*.archive
+*.backup
+*.backup.*
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.pem
+*.key

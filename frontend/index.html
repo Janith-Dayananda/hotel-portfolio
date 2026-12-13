@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="description" content="Explore a role-aware hotel management platform for rooms, reservations, guests, dining, events, housekeeping, maintenance, and financial operations." />
+    <meta property="og:title" content="Hotel PMS | Connected Hotel Operations" />
+    <meta property="og:description" content="One connected view of the guest journey, from discovery through hotel service and daily operations." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/hotel-pms-icon.svg" />
+    <title>Hotel PMS | Connected Hotel Operations</title>
+    <script>
+      // Runs before paint to avoid a theme flash: saved choice, else the OS setting.
+      try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.classList.add(t)}catch(e){document.documentElement.classList.add("dark")}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme palette as RGB channels; html.light overrides. Default (no class) is dark. */
+  :root {
+    --font-primary: 'Poppins', system-ui, sans-serif;
+    --ink-950: 2 6 23; --ink-900: 8 14 30; --ink-800: 15 23 42; --ink-700: 30 41 59; --ink-600: 51 65 85;
+    --mist-100: 248 250 252; --mist-200: 203 213 225; --mist-400: 148 163 184; --brand-soft: 96 165 250;
+    color-scheme: dark;
+  }
+  html.light {
+    --ink-950: 248 250 252; --ink-900: 255 255 255; --ink-800: 241 245 249; --ink-700: 226 232 240; --ink-600: 203 213 225;
+    --mist-100: 15 23 42; --mist-200: 51 65 85; --mist-400: 100 116 139; --brand-soft: 29 78 216;
+    color-scheme: light;
+  }
+  .mobixa-page {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+    font-family: var(--font-primary);
+    @apply bg-ink-950 font-sans text-mist-100 antialiased;
+  }
+  h1 { font-weight: 700; }
+  h2, h3, h4, h5, h6 { font-weight: 600; }
+  ::selection {
+    background: #2563eb;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Hotel PMS marketing and CMS design system */
+:root {
+  --hotel-midnight: #071f1b;
+  --hotel-forest: #123c32;
+  --hotel-gold: #c9a96e;
+  --hotel-ivory: #f8f6f0;
+  --hotel-charcoal: #172720;
+  --hotel-sage: #81978b;
+  --hotel-border: #dce5dc;
+  --hotel-sans: var(--font-primary);
+  --hotel-display: var(--font-primary);
+  --hotel-container: 1240px;
+  --hotel-radius: 1.25rem;
+  --hotel-shadow: 0 24px 70px -38px rgb(7 31 27 / .36);
+}
+
+.mobixa-page {
+  font-family: var(--hotel-sans);
+  color: var(--hotel-charcoal);
+  background: #fff;
+}
+.mobixa-page .hotel-display, .mobixa-page h1, .mobixa-page h2, .mobixa-page h3 { font-family: var(--hotel-display); font-weight: 600; }
+.mobixa-page h1 { font-weight: 700; }
+.mobixa-page nav a { font-weight: 500; }
+.mobixa-page h2 { letter-spacing: -.035em; }
+.mobixa-page .hotel-hero .hotel-display { font-weight: 700; }
+.mobixa-page .hotel-hero h1 { line-height: 1.06; letter-spacing: -.04em; }
+.mobixa-page .hotel-hero { background: radial-gradient(ellipse at 75% 48%, rgb(34 83 67 / .68), transparent 40%), linear-gradient(115deg, #071f1b 0%, #0b2922 53%, #123c32 100%); }
+.mobixa-page .hotel-hero::after { content: ''; pointer-events: none; position: absolute; inset: 0; opacity: .1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+.mobixa-page .hotel-header { color: var(--hotel-charcoal); }
+.mobixa-page .hotel-mark { border: 1px solid rgb(201 169 110 / .65); background: rgb(201 169 110 / .14); color: var(--hotel-gold); font-family: var(--hotel-sans); font-weight: 600; }
+.mobixa-page .hotel-eyebrow { color: #e5d2a9; letter-spacing: .15em; text-transform: uppercase; }
+.mobixa-page .hotel-rotating { color: #f4e7c9; background: rgb(255 255 255 / .08); border: 1px solid rgb(201 169 110 / .42); white-space: normal; overflow-wrap: anywhere; }
+.mobixa-page .hotel-hero-primary { color: var(--hotel-midnight); background: #e0c994; }
+.mobixa-page .hotel-hero-primary:hover { background: #f0dfb5; }
+.mobixa-page .hotel-hero-visual { filter: drop-shadow(0 28px 32px rgb(0 0 0 / .28)); }
+.mobixa-page .hotel-screen-main > div:first-child, .mobixa-page .hotel-screen-secondary > div:first-child { border-color: #14251f; box-shadow: 0 28px 48px rgb(0 0 0 / .4); }
+.mobixa-page .hotel-screen-main img, .mobixa-page .hotel-screen-secondary img { object-fit: contain; background: #edf1ec; }
+.mobixa-page .hotel-screen-secondary { transform: translateY(12%); }
+.mobixa-page .hotel-workspaces { background: #f6f5ef; }
+.mobixa-page .hotel-footer { background: #071f1b; }
+.mobixa-page .hotel-commercial { background: radial-gradient(ellipse at 50% 0%, rgb(220 229 220 / .48), transparent 42%), #f8f6f0; }
+.mobixa-page .hotel-commercial::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: .28; background-image: radial-gradient(#81978b 0.55px, transparent 0.55px); background-size: 18px 18px; mask-image: linear-gradient(to bottom, black, transparent 28%); }
+.mobixa-page .hotel-commercial > div { position: relative; z-index: 1; }
+.mobixa-page .hotel-commercial-cta { background: radial-gradient(ellipse at 82% 22%, rgb(201 169 110 / .18), transparent 35%), linear-gradient(120deg, #071f1b, #123c32); }
+.mobixa-page .hotel-ecosystem { background: linear-gradient(140deg, #071f1b 0%, #0b2922 48%, #123c32 100%); }
+.mobixa-page .hotel-ecosystem-glow { pointer-events: none; background: radial-gradient(ellipse at 52% 36%, rgb(201 169 110 / .1), transparent 38%), radial-gradient(ellipse at 0% 75%, rgb(18 60 50 / .35), transparent 42%); }
+.mobixa-page .hotel-ecosystem-map { aspect-ratio: 4 / 3; min-height: 470px; }
+.mobixa-page .hotel-ecosystem-core { width: 148px; height: 148px; background: radial-gradient(circle, rgb(201 169 110 / .16), rgb(7 31 27 / .92) 69%); box-shadow: 0 0 60px rgb(201 169 110 / .12), inset 0 0 30px rgb(201 169 110 / .08); }
+.mobixa-page .hotel-ecosystem-link { stroke: rgb(220 229 220 / .24); stroke-width: 1.5; stroke-dasharray: 5 8; transition: stroke .25s ease, stroke-width .25s ease; }
+.mobixa-page .hotel-ecosystem-link.is-active { stroke: #c9a96e; stroke-width: 2.5; animation: hotel-link-flow 7s linear infinite; }
+.mobixa-page .hotel-department-node { min-width: 138px; min-height: 48px; max-width: 160px; box-shadow: 0 16px 32px rgb(0 0 0 / .16); }
+.mobixa-page .hotel-department-node:focus-visible { outline-color: #e0c994; outline-offset: 4px; }
+.mobixa-page .hotel-capabilities-band { background: linear-gradient(180deg, #faf9f6, #fff); border-block: 1px solid rgb(220 229 220 / .8); }
+.mobixa-page .hotel-capability-item { flex: 0 0 100%; min-width: 0; }
+.mobixa-page .hotel-capability-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.mobixa-page .hotel-capability-icon { transition: transform .25s ease, background-color .25s ease; }
+.mobixa-page .hotel-capability-accent { transform-origin: left; }
+.mobixa-page .hotel-capability-card:hover { transform: translateY(-4px); border-color: rgb(201 169 110 / .55); box-shadow: 0 22px 48px -32px rgb(18 60 50 / .42); }
+.mobixa-page .hotel-capability-card:hover .hotel-capability-icon { transform: translateY(-2px); }
+.mobixa-page .hotel-capability-card:hover .hotel-capability-accent { width: 3.25rem; }
+.mobixa-page .hotel-journey-band { background: linear-gradient(145deg, #f3f6f1, #faf9f6 72%); border-top: 1px solid #dce5dc; }
+.mobixa-page .hotel-journey-track, .mobixa-page .hotel-journey-progress { position: absolute; z-index: 0; top: 28px; bottom: 28px; left: 27px; width: 2px; border-radius: 2px; transform-origin: top; }
+.mobixa-page .hotel-journey-track { background: rgb(201 169 110 / .32); }
+.mobixa-page .hotel-journey-progress { background: #c9a96e; box-shadow: 0 0 10px rgb(201 169 110 / .3); transform-origin: top; }
+.mobixa-page .hotel-journey-node { border-color: #dce5dc; }
+.mobixa-page .hotel-journey-stage.is-selected .hotel-journey-node { border-color: #c9a96e; background: #123c32; color: #fff; box-shadow: 0 0 0 5px rgb(201 169 110 / .16), 0 12px 24px -14px rgb(18 60 50 / .8); }
+.mobixa-page .hotel-journey-stage.is-selected .hotel-journey-card { border-color: rgb(201 169 110 / .7); box-shadow: 0 22px 48px -32px rgb(18 60 50 / .4); }
+.mobixa-page .hotel-journey-preview img { background: #eef2ed; }
+.mobixa-page .hotel-about { background: radial-gradient(ellipse at 8% 8%, rgb(232 241 235 / .68), transparent 30%), radial-gradient(ellipse at 95% 35%, rgb(245 237 223 / .58), transparent 32%), #faf9f6; }
+.mobixa-page .hotel-about-pattern { pointer-events: none; opacity: .3; background-image: linear-gradient(90deg, rgb(18 60 50 / .025) 1px, transparent 1px), linear-gradient(rgb(18 60 50 / .025) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, black, transparent 72%); }
+.mobixa-page .hotel-about-title-accent { color: #8b7043; }
+.mobixa-page .hotel-about-bento { grid-auto-rows: minmax(220px, auto); }
+.mobixa-page .hotel-about-value { min-width: 0; }
+.mobixa-page .hotel-about-card { border-color: #dce5dc; color: #52655c; background: #fff; box-shadow: 0 22px 58px -48px rgb(18 60 50 / .52); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+.mobixa-page .hotel-about-card::before { content: ''; position: absolute; z-index: 0; top: 0; left: 1.75rem; width: 3.25rem; height: 2px; background: linear-gradient(90deg, #c9a96e, rgb(201 169 110 / 0)); }
+.mobixa-page .hotel-about-card:hover { transform: translateY(-4px); border-color: rgb(201 169 110 / .62); box-shadow: 0 28px 60px -44px rgb(18 60 50 / .48); }
+.mobixa-page .hotel-about-card h3 { color: #172720; }
+.mobixa-page .hotel-about-card-number { position: absolute; z-index: 0; top: .4rem; right: 1rem; color: rgb(18 60 50 / .055); font-family: var(--hotel-display); font-size: clamp(4.5rem, 10vw, 8rem); font-weight: 600; line-height: 1; letter-spacing: -.08em; pointer-events: none; }
+.mobixa-page .hotel-about-icon { position: relative; z-index: 1; background: #e8f1eb; color: #123c32; transition: transform .25s ease; }
+.mobixa-page .hotel-about-card:hover .hotel-about-icon { transform: translateY(-2px); }
+.mobixa-page .hotel-about-accent { background: linear-gradient(90deg, #c9a96e, rgb(201 169 110 / .2)); }
+.mobixa-page .hotel-about-card--story { background: linear-gradient(135deg, #fff 0%, #fff 70%, #fbfcf8 100%); }
+.mobixa-page .hotel-about-card--story::after { content: ''; position: absolute; right: -4rem; bottom: -7rem; width: 17rem; aspect-ratio: 1; border: 1px solid rgb(201 169 110 / .2); border-radius: 50%; box-shadow: 0 0 0 1.5rem rgb(201 169 110 / .035), 0 0 0 3rem rgb(18 60 50 / .02); pointer-events: none; }
+.mobixa-page .hotel-about-card--mission { border-color: #d7e4d9; background: linear-gradient(145deg, #e8f1eb, #f4f7f1); color: #36564a; }
+.mobixa-page .hotel-about-card--mission .hotel-about-icon { background: rgb(255 255 255 / .76); }
+.mobixa-page .hotel-about-card--mission .hotel-about-card-number { color: rgb(18 60 50 / .08); }
+.mobixa-page .hotel-about-card--vision { border-color: #ebdfc9; background: linear-gradient(145deg, #f5eddf, #fcf8f0); color: #68563b; }
+.mobixa-page .hotel-about-card--vision .hotel-about-icon { background: rgb(255 255 255 / .78); color: #8b7043; }
+.mobixa-page .hotel-about-card--vision .hotel-about-card-number { color: rgb(139 112 67 / .09); }
+.mobixa-page .hotel-about-card--additional .hotel-about-icon { background: #f5eddf; color: #8b7043; }
+.mobixa-page .hotel-about-facts .hotel-display { color: #123c32; }
+.hotel-tech-section { background: linear-gradient(180deg, #fff 0%, #f8f6f0 100%); }
+.hotel-tech-section .bg-gradient-to-r { background-image: linear-gradient(90deg, #c9a96e, #e0c994); }
+.hotel-tech-section h2 { color: #123c32; }
+.hotel-emoji { font-family: "Poppins", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-variant-emoji: emoji; line-height: 1; unicode-bidi: isolate; }
+.hotel-fact-icon { box-sizing: border-box; }
+.mobixa-page .hotel-commercial table th, .mobixa-page .hotel-commercial table td { vertical-align: middle; }
+.mobixa-page .hotel-commercial [aria-pressed='true'] { outline-color: #c9a96e; }
+@keyframes hotel-link-flow { to { stroke-dashoffset: -52; } }
+.mobixa-page .hotel-module-option[aria-pressed='true'] { background: var(--hotel-forest); border-color: var(--hotel-forest); }
+.mobixa-page .container-page { max-width: var(--hotel-container); }
+.hotel-stack-grid { display: flex; width: 100%; max-width: 1200px; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-inline: auto; }
+.hotel-stack-card { flex: 0 1 100%; min-width: 0; }
+.hotel-stack-card__surface { height: 100%; border: 1px solid #dce5dc; border-radius: 1.5rem; background: linear-gradient(155deg, #fff 0%, #fff 72%, #fbfaf6 100%); box-shadow: 0 18px 48px -34px rgb(7 31 27 / .4); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.hotel-stack-card__surface:hover { transform: translateY(-4px); border-color: rgb(201 169 110 / .7); box-shadow: 0 24px 52px -34px rgb(7 31 27 / .42); }
+.hotel-stack-card__item { min-width: 0; min-height: 106px; border: 1px solid #e8ece5; background: rgb(248 246 240 / .62); overflow-wrap: anywhere; }
+.hotel-stack-logo { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid #e8ece5; border-radius: 13px; background: #fff; }
+@media (min-width: 640px) { .hotel-stack-card { flex-basis: calc((100% - 1.25rem) / 2); } }
+@media (min-width: 1024px) { .hotel-stack-card { flex-basis: calc((100% - 2.5rem) / 3); } }
+.hotel-stack-card__surface:focus-within { outline: 2px solid #c9a96e; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .hotel-stack-card__surface { transition: none; } }
+.mobixa-page .glass, .mobixa-page .rounded-3xl.border { border-color: var(--hotel-border); }
+.mobixa-page a, .mobixa-page button { -webkit-tap-highlight-color: transparent; }
+.mobixa-page :focus-visible { outline-color: var(--hotel-gold); }
+.mobixa-page [class~="bg-blue-50"], .mobixa-page [class~="bg-blue-50/50"], .mobixa-page [class~="bg-blue-100"] { background-color: #f1f3ed !important; }
+.mobixa-page [class~="bg-blue-600"], .mobixa-page [class~="bg-blue-700"] { background-color: var(--hotel-forest) !important; }
+.mobixa-page [class~="bg-blue-800"], .mobixa-page [class~="bg-blue-900"] { background-color: var(--hotel-midnight) !important; }
+.mobixa-page [class~="text-blue-600"], .mobixa-page [class~="text-blue-700"], .mobixa-page [class~="text-blue-800"] { color: var(--hotel-forest) !important; }
+.mobixa-page [class~="text-blue-400"], .mobixa-page [class~="text-blue-500"] { color: #668071 !important; }
+.mobixa-page [class~="border-blue-100"], .mobixa-page [class~="border-blue-200"] { border-color: var(--hotel-border) !important; }
+.mobixa-page [class~="from-blue-50"], .mobixa-page [class~="from-blue-100"] { --tw-gradient-from: #f1f3ed var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(241 243 237 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mobixa-page [class~="from-blue-600"], .mobixa-page [class~="from-blue-700"] { --tw-gradient-from: #123c32 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(18 60 50 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mobixa-page [class~="from-blue-800"], .mobixa-page [class~="from-blue-900"] { --tw-gradient-from: #071f1b var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(7 31 27 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mobixa-page [class~="via-blue-600"], .mobixa-page [class~="via-blue-700"] { --tw-gradient-via: #123c32 var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important; }
+.mobixa-page [class~="via-blue-800"], .mobixa-page [class~="via-blue-900"] { --tw-gradient-via: #071f1b var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important; }
+.mobixa-page [class~="to-blue-600"], .mobixa-page [class~="to-blue-700"] { --tw-gradient-to: #123c32 var(--tw-gradient-to-position) !important; }
+.mobixa-page [class~="to-blue-800"], .mobixa-page [class~="to-blue-900"] { --tw-gradient-to: #071f1b var(--tw-gradient-to-position) !important; }
+.mobixa-page .hotel-module-explorer .rounded-3xl { border-radius: var(--hotel-radius); }
+.hotel-admin { --hotel-blue: #123c32; --hotel-blue-dark: #071f1b; --hotel-border: #dce5dc; background: #f5f5ef; color: #172720; font-family: var(--hotel-sans); }
+.hotel-admin .hotel-admin-welcome { background: radial-gradient(ellipse at top right, rgb(201 169 110 / .2), transparent 36%), linear-gradient(125deg, #123c32, #071f1b); }
+.hotel-admin aside[class*="bg-[#0b1437]"] { background: linear-gradient(135deg, #123c32, #071f1b) !important; }
+.hotel-admin [class*="bg-blue-600/40"] { background-color: rgb(201 169 110 / .14) !important; }
+.hotel-admin .btn-admin { background: #123c32; }
+.hotel-admin .btn-admin:hover { background: #071f1b; }
+.hotel-admin .field:focus { border-color: #486f5b; --tw-ring-color: rgb(18 60 50 / .15); }
+.hotel-admin [class~="bg-blue-600"], .hotel-admin [class~="bg-blue-700"] { background-color: #123c32 !important; }
+.hotel-admin [class~="bg-blue-50"], .hotel-admin [class~="bg-blue-50/50"], .hotel-admin [class~="bg-blue-100"] { background-color: #edf1ea !important; }
+.hotel-admin [class~="text-blue-600"], .hotel-admin [class~="text-blue-700"] { color: #123c32 !important; }
+.hotel-admin [class~="border-blue-200"], .hotel-admin [class~="border-blue-300"] { border-color: #c8d7ca !important; }
+.hotel-admin [class~="from-blue-500"], .hotel-admin [class~="from-blue-600"], .hotel-admin [class~="from-blue-700"] { --tw-gradient-from: #123c32 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(18 60 50 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.hotel-admin [class~="via-blue-700"] { --tw-gradient-via: #071f1b var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important; }
+.hotel-admin [class~="to-blue-700"], .hotel-admin [class~="to-blue-800"] { --tw-gradient-to: #071f1b var(--tw-gradient-to-position) !important; }
+.hotel-admin a:focus-visible, .hotel-admin button:focus-visible, .hotel-admin input:focus-visible, .hotel-admin select:focus-visible, .hotel-admin textarea:focus-visible { outline-color: #a98a50; }
+.hotel-admin-welcome h1 { font-family: var(--hotel-display); font-weight: 700; }
+.hotel-admin h2, .hotel-admin h3 { font-family: var(--hotel-display); font-weight: 600; }
+.hotel-admin nav a { font-weight: 500; }
+.hotel-case-study { --hotel-blue: #123c32; --hotel-border: #dce5dc; --ink-950: 248 246 240; --ink-900: 255 255 255; --ink-800: 246 247 242; --ink-700: 220 229 220; --ink-600: 203 213 225; --mist-100: 23 39 32; --mist-200: 55 73 64; --mist-400: 106 125 114; --brand-soft: 18 60 50; color-scheme: light; font-family: var(--hotel-sans); background: #fff; color: #172720; }
+.hotel-case-study [class~="bg-brand"] { background-color: #123c32 !important; }
+.hotel-case-study [class~="text-brand"], .hotel-case-study [class~="text-brand-soft"] { color: #123c32 !important; }
+.hotel-case-study [class~="border-brand"] { border-color: #123c32 !important; }
+.hotel-case-study h1, .hotel-case-study h2, .hotel-case-study h3 { font-family: var(--hotel-display); font-weight: 600; letter-spacing: -.03em; }
+.hotel-case-study h1 { font-weight: 700; }
+@media (max-width: 767px) {
+  .mobixa-page .hotel-screen-main { width: 94%; }
+  .mobixa-page .hotel-screen-secondary { width: 48%; right: -1rem; }
+  .mobixa-page .hotel-screen-secondary .h-3 { display: none; }
+  .mobixa-page .hotel-hero-visual { margin-inline: .5rem; }
+  .mobixa-page .hotel-hero { padding-bottom: .5rem; }
+}
+@media (max-width: 1023px) {
+  .mobixa-page .hotel-ecosystem-map { display: none; }
+}
+@media (min-width: 768px) {
+  .mobixa-page .hotel-capability-item { flex-basis: calc((100% - 1rem) / 2); }
+}
+@media (min-width: 1024px) {
+  .mobixa-page .hotel-capability-item { flex-basis: var(--capability-width); }
+  .mobixa-page .hotel-journey-track, .mobixa-page .hotel-journey-progress { top: 31px; right: 16.6667%; bottom: auto; left: 16.6667%; width: auto; height: 2px; transform-origin: left; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .mobixa-page .hotel-about-value--story.hotel-about-value--featured-layout { grid-column: span 2; }
+}
+@media (min-width: 1280px) {
+  .mobixa-page .hotel-about-value--story.hotel-about-value--featured-layout { grid-column: span 7; grid-row: span 2; }
+  .mobixa-page .hotel-about-value--story.hotel-about-value--pair-layout { grid-column: span 7; }
+  .mobixa-page .hotel-about-value--story.hotel-about-value--single-layout { grid-column: span 12; }
+  .mobixa-page .hotel-about-value--story:not(.hotel-about-value--featured-layout):not(.hotel-about-value--pair-layout):not(.hotel-about-value--single-layout) { grid-column: span 6; }
+  .mobixa-page .hotel-about-value--mission.hotel-about-value--featured-layout, .mobixa-page .hotel-about-value--vision.hotel-about-value--featured-layout, .mobixa-page .hotel-about-value--mission.hotel-about-value--pair-layout, .mobixa-page .hotel-about-value--vision.hotel-about-value--pair-layout { grid-column: span 5; }
+  .mobixa-page .hotel-about-value--mission:not(.hotel-about-value--featured-layout):not(.hotel-about-value--pair-layout), .mobixa-page .hotel-about-value--vision:not(.hotel-about-value--featured-layout):not(.hotel-about-value--pair-layout) { grid-column: span 6; }
+  .mobixa-page .hotel-about-value--additional { grid-column: span 4; }
+}
+@media (min-width: 768px) {
+  .mobixa-page section[data-section] { scroll-margin-top: 6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobixa-page *, .hotel-admin * { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-brand-soft;
+  }
+  .eyebrow::before {
+    content: "// ";
+    opacity: 0.6;
+  }
+  .h-section {
+    @apply text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand px-7 font-semibold text-white shadow-[0_0_24px_-4px_rgba(59,130,246,0.55)] transition hover:bg-brand-soft hover:shadow-[0_0_34px_-2px_rgba(59,130,246,0.75)];
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-ink-600 px-7 font-medium text-mist-100 transition hover:border-brand hover:text-brand-soft;
+  }
+  /* Glass card used across the portfolio */
+  .glass {
+    @apply rounded-2xl border border-ink-700 bg-mist-100/[0.03] backdrop-blur transition-colors;
+  }
+  .glass:hover {
+    @apply border-brand/50;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--ink-700) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink-700) / 0.5) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+  }
+  /* Admin design system: slate neutrals, one blue, 10px controls */
+  .field {
+    @apply h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/15 disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+  textarea.field {
+    @apply h-auto py-2.5;
+  }
+  select.field {
+    @apply pr-8;
+  }
+  .btn-admin {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-admin-ghost {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-admin-danger {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-red-200 bg-white px-4 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
+
+
