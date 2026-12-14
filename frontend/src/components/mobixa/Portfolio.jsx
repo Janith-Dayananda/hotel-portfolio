@@ -286,7 +286,7 @@ function Hero() {
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
             Hospitality operations platform
           </motion.span>
-          <h1 className="hotel-display mt-5 max-w-[13ch] text-4xl font-medium leading-[1.03] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
+          <h1 className="hotel-display mt-5 max-w-[13ch] text-4xl leading-[1.03] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
             {hero.headline.split(' ').map((w, i) => (
               <span key={i} className="mr-[0.18em] inline-block pb-[0.1em] align-bottom">
                 <motion.span className="inline-block" initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>

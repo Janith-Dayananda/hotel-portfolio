@@ -70,8 +70,7 @@
 .mobixa-page h1 { font-weight: 700; }
 .mobixa-page nav a { font-weight: 500; }
 .mobixa-page h2 { letter-spacing: -.035em; }
-.mobixa-page .hotel-hero .hotel-display { font-weight: 700; }
-.mobixa-page .hotel-hero h1 { line-height: 1.06; letter-spacing: -.04em; }
+.mobixa-page .hotel-hero h1 { font-family: 'Poppins', sans-serif; font-weight: 400; line-height: 1.06; letter-spacing: -.04em; }
 .mobixa-page .hotel-hero { background: radial-gradient(ellipse at 75% 48%, rgb(34 83 67 / .68), transparent 40%), linear-gradient(115deg, #071f1b 0%, #0b2922 53%, #123c32 100%); }
 .mobixa-page .hotel-hero::after { content: ''; pointer-events: none; position: absolute; inset: 0; opacity: .1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
 .mobixa-page .hotel-header { color: var(--hotel-charcoal); }
