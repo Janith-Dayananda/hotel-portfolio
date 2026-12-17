@@ -14,12 +14,13 @@ export const HERO = {
   sub: 'Connect every guest journey, every department, and every important hotel operation through one management platform.',
   rotating: ['Guest journeys and hotel teams', 'Rooms and reservations', 'Dining, events, and service', 'Clear operational workspaces'],
   primaryCta: 'Request a Product Demo', secondaryCta: 'Explore the Platform',
+  salesCard: { enabled: true, title: "Today's Sales", currency: 'LKR', amount: 192500 },
 };
 
 export const NAV = [
-  ['overview', 'Overview'], ['platform', 'Platform'], ['customers', 'Workspaces'], ['videos', 'Videos'],
-  ['pricing', 'Pricing'], ['feedback', 'Feedback'], ['gallery', 'Screenshots'], ['stack', 'Technology'],
-  ['about', 'About'], ['contact', 'Request a demo'],
+  ['overview', 'Overview'], ['features', 'Features'], ['customers', 'Customers'], ['videos', 'Videos'],
+  ['pricing', 'Price'], ['feedback', 'Feedback'], ['gallery', 'Gallery'], ['stack', 'Stack'],
+  ['about', 'About'], ['contact', 'Contact'],
 ];
 
 export const STATS = [

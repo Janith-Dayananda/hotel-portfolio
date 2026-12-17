@@ -69,8 +69,17 @@
 .mobixa-page .hotel-display, .mobixa-page h1, .mobixa-page h2, .mobixa-page h3 { font-family: var(--hotel-display); font-weight: 600; }
 .mobixa-page h1 { font-weight: 700; }
 .mobixa-page nav a { font-weight: 500; }
+.mobixa-page .hotel-nav-link { font-size: clamp(14px, .84vw, 17px); line-height: 1.5; }
+@media (min-width: 1280px) and (max-width: 1439px) { .mobixa-page .hotel-nav-link { font-size: 14px; } }
+@media (min-width: 1440px) and (max-width: 1919px) { .mobixa-page .hotel-nav-link { font-size: 15px; } }
+.mobixa-page .hotel-nav-link.font-semibold { font-weight: 600; }
 .mobixa-page h2 { letter-spacing: -.035em; }
-.mobixa-page .hotel-hero h1 { font-family: 'Poppins', sans-serif; font-weight: 400; line-height: 1.06; letter-spacing: -.04em; }
+.mobixa-page .section-heading-primary { color: var(--section-heading-primary, #101828); -webkit-text-fill-color: currentColor; }
+.mobixa-page .section-heading-accent { color: var(--section-heading-secondary, #96702c); -webkit-text-fill-color: currentColor; opacity: 1; }
+.mobixa-page .dual-section-heading-dark .section-heading-primary { color: #fff; -webkit-text-fill-color: currentColor; }
+.mobixa-page .dual-section-heading-dark .section-heading-accent { color: #e2c58b; -webkit-text-fill-color: currentColor; }
+.mobixa-page [data-section="overview"] .overview-brand-accent { color: #96702c !important; opacity: 1; -webkit-text-fill-color: #96702c; }
+.mobixa-page .hotel-hero h1 { font-family: 'Poppins', sans-serif; font-weight: 400; line-height: 1.2; letter-spacing: -.025em; }
 .mobixa-page .hotel-hero { background: radial-gradient(ellipse at 75% 48%, rgb(34 83 67 / .68), transparent 40%), linear-gradient(115deg, #071f1b 0%, #0b2922 53%, #123c32 100%); }
 .mobixa-page .hotel-hero::after { content: ''; pointer-events: none; position: absolute; inset: 0; opacity: .1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
 .mobixa-page .hotel-header { color: var(--hotel-charcoal); }
@@ -83,6 +92,16 @@
 .mobixa-page .hotel-screen-main > div:first-child, .mobixa-page .hotel-screen-secondary > div:first-child { border-color: #14251f; box-shadow: 0 28px 48px rgb(0 0 0 / .4); }
 .mobixa-page .hotel-screen-main img, .mobixa-page .hotel-screen-secondary img { object-fit: contain; background: #edf1ec; }
 .mobixa-page .hotel-screen-secondary { transform: translateY(12%); }
+.mobixa-page .hotel-laptop-float-main { animation: hotel-laptop-float-main 6s ease-in-out infinite; will-change: transform; }
+.mobixa-page .hotel-laptop-float-secondary { animation: hotel-laptop-float-secondary 5s ease-in-out -1.7s infinite; will-change: transform; }
+.mobixa-page .hotel-sales-card { color: var(--theme-card-heading, #172720); background: var(--theme-surface, #fff); border-color: var(--theme-border, #dce5dc); box-shadow: 0 16px 34px rgb(7 31 27 / .16), 0 3px 8px rgb(7 31 27 / .08); animation: hotel-sales-float 4s ease-in-out 1.5s infinite; }
+.mobixa-page .hotel-sales-label, .mobixa-page .hotel-sales-demo { color: var(--theme-text-muted, #52655c); }
+.mobixa-page .hotel-sales-amount { color: var(--theme-heading, #123c32); font-variant-numeric: tabular-nums; }
+.mobixa-page .hotel-sales-trend { color: var(--theme-accent-text, #52655c); background: var(--theme-surface-muted, #e8f1eb); }
+@keyframes hotel-sales-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes hotel-laptop-float-main { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(.3deg); } }
+@keyframes hotel-laptop-float-secondary { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-.25deg); } }
+@media (prefers-reduced-motion: reduce) { .mobixa-page .hotel-laptop-float-main, .mobixa-page .hotel-laptop-float-secondary, .mobixa-page .hotel-sales-card { animation: none; will-change: auto; } }
 .mobixa-page .hotel-workspaces { background: #f6f5ef; }
 .mobixa-page .hotel-footer { border-top: 1px solid rgb(255 255 255 / .08); background: linear-gradient(180deg, #0b100e 0%, #080b0a 100%); font-family: 'Poppins', system-ui, sans-serif; }
 .mobixa-page .hotel-footer-heading { color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }

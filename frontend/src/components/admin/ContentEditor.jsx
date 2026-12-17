@@ -39,7 +39,7 @@ export const SECTIONS = {
       text("seoTitle", "Marketing page title"), area("seoDescription", "Marketing page description"),
     ]),
   },
-  hero: { fallback: HERO, schema: obj([area("headline", "Headline"), area("sub", "Intro text"), lines("rotating", "Rotating product lines", "One line at a time."), text("primaryCta", "Primary call to action"), text("secondaryCta", "Secondary call to action")]) },
+  hero: { fallback: HERO, schema: obj([area("headline", "Headline"), area("sub", "Intro text"), lines("rotating", "Rotating product lines", "One line at a time."), text("primaryCta", "Primary call to action"), text("secondaryCta", "Secondary call to action"), heading("Floating Sales Card"), obj([bool("enabled", "Enable card"), text("title", "Card title"), text("currency", "Currency (LKR or USD)"), num("amount", "Sales amount")])]) },
   stats: { fallback: STATS, schema: rows(null, "Numbers", ["Emoji", "Value", "Label"], ["", "", ""], false, "number") },
   plans: {
     fallback: CMS_PLANS,

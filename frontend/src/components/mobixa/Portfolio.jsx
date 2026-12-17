@@ -10,7 +10,7 @@ import { configuredEmojiOrNull } from '@/lib/emoji';
 
 const EASE = [0.22, 1, 0.36, 1];
 const WRAP = 'mx-auto max-w-7xl px-4 lg:px-8';
-const PRIMARY_NAV = NAV.filter(([id]) => ['platform', 'customers', 'gallery', 'stack', 'pricing'].includes(id));
+const PRIMARY_NAV = NAV;
 
 function LineMark({ className = 'h-6 w-6' }) {
   return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12 12 3.5Z" /><path d="M12 8v8m-4-4h8" /></svg>;
@@ -27,6 +27,27 @@ function PricingPlanIcon({ emoji }) {
   return configuredEmoji
     ? <span aria-hidden="true" className="hotel-emoji inline-flex h-full w-full items-center justify-center text-2xl">{configuredEmoji}</span>
     : <LineMark />;
+}
+
+function SalesSummaryCard({ config }) {
+  const [amount, setAmount] = useState(0);
+  const reducedMotion = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-10% 0px' });
+  useEffect(() => {
+    if (!inView) return undefined;
+    if (reducedMotion) { setAmount(config.amount); return undefined; }
+    const controls = animate(0, config.amount, { duration: 1.5, ease: 'easeOut', onUpdate: setAmount });
+    return () => controls.stop();
+  }, [inView, reducedMotion, config.amount]);
+  const formatted = new Intl.NumberFormat('en', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Math.round(amount * 100) / 100);
+  return (
+    <motion.aside ref={ref} aria-label={`${config.title}: ${config.currency} ${formatted}, demo data`} initial={reducedMotion ? false : { opacity: 0, y: 12, scale: .96 }} animate={inView ? { opacity: 1, y: 0, scale: 1 } : undefined} transition={{ duration: .55, ease: EASE }} className="hotel-sales-card absolute left-0 top-6 z-30 w-[min(168px,52%)] rounded-xl border p-2.5 sm:left-2 sm:top-8 sm:w-[172px]">
+      <div className="flex items-center justify-between gap-1.5"><span className="hotel-sales-label text-[11px] font-medium">{config.title}</span><span aria-hidden="true" className="hotel-sales-trend grid h-5 w-5 place-items-center rounded-full text-xs">↗</span></div>
+      <div className="hotel-sales-amount mt-0.5 text-lg font-semibold tracking-tight">{config.currency} {formatted}</div>
+      <div className="hotel-sales-demo mt-0.5 text-[10px] font-medium tracking-wide">Demo data</div>
+    </motion.aside>
+  );
 }
 
 /* ---------- motion helpers ---------- */
@@ -160,7 +181,13 @@ function Phone({ shot, label, className = 'w-52' }) {
 }
 
 function SectionTitle({ id, kicker, title, sub, light = false }) {
-  const words = typeof title === 'string' ? title.split(' ') : null;
+  const dualTitle = typeof title === 'string' ? (() => {
+    const sentence = title.match(/^(.+?[.!?])\s+(.+)$/);
+    if (sentence) return [sentence[1], sentence[2]];
+    const words = title.split(/\s+/);
+    const split = Math.max(1, words.length - Math.min(3, Math.ceil(words.length / 2)));
+    return [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+  })() : null;
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
       <div id={id} className="scroll-mt-24" />
@@ -169,14 +196,8 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
       </Reveal>
       <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
         className="mx-auto mt-2 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
-      <h2 className={`mt-3 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-slate-900'}`}>
-        {words ? words.map((w, i) => (
-          <span key={i} className="mr-[0.25em] inline-block">
-            {w}
-          </span>
-        )) : (
-          <span className="inline-block">{title}</span>
-        )}
+      <h2 className={`dual-section-heading mt-3 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'dual-section-heading-dark text-white' : 'text-slate-900'}`}>
+        {dualTitle ? <><span className="section-heading-primary">{dualTitle[0]} </span><span className="section-heading-accent">{dualTitle[1]}</span></> : title}
       </h2>
       {sub && <Reveal delay={0.2} y={16}><p className={`mt-4 text-sm sm:text-base md:text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p></Reveal>}
     </div>
@@ -191,9 +212,7 @@ const Card = ({ className = '', children }) => (
 
 function Header() {
   const BRAND = useBrand();
-  const hasVideos = useKind('video').length > 0 || VIDEOS.length > 0;
-  const hasFeedback = useKind('testimonial').length > 0 || useKind('voice').length > 0 || TESTIMONIALS.length > 0 || VOICE_VIDEOS.length > 0;
-  const mobileNav = NAV.filter(([id]) => (id !== 'videos' || hasVideos) && (id !== 'feedback' || hasFeedback));
+  const mobileNav = NAV;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('overview');
   const [scrolled, setScrolled] = useState(false);
@@ -225,23 +244,23 @@ function Header() {
   return (
     <header className={`hotel-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'bg-white/90 shadow-sm shadow-blue-900/5 backdrop-blur-xl' : 'bg-transparent'}`}>
       <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-sky-400 to-blue-600" />
-      <div className={`${WRAP} flex h-[68px] items-center justify-between`}>
+      <div className="mx-auto flex h-[72px] w-[96%] max-w-[1800px] items-center justify-between gap-4 px-1">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${BRAND.name} home`}>
           {BRAND.logo ? <img src={BRAND.logo} alt="" className="h-9 w-9 rounded-lg object-contain" /> : <span aria-hidden="true" className="hotel-mark grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-semibold">H</span>}
           <span className={`truncate text-base font-semibold tracking-tight transition-colors sm:text-lg ${solid ? 'text-slate-900' : 'text-white'}`}>{BRAND.name}</span>
         </a>
-        <nav className="hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 xl:flex 2xl:gap-2.5">
           {PRIMARY_NAV.map(([id, label]) => (
             <a key={id} href={`#${id}`}
-              className={`relative rounded-full px-3 py-2 text-sm font-semibold transition-colors ${active === id ? (solid ? 'text-blue-700' : 'text-white') : solid ? 'text-slate-600 hover:text-blue-700' : 'text-blue-100/80 hover:text-white'}`}>
+            className={`hotel-nav-link relative whitespace-nowrap rounded-full px-1.5 py-2 font-medium transition-colors 2xl:px-2 ${active === id ? (solid ? 'text-blue-700 font-semibold' : 'text-white font-semibold') : solid ? 'text-slate-600 hover:text-blue-700' : 'text-blue-100/80 hover:text-white'}`}>
               {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-blue-50' : 'bg-white/15'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               {label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <a href="#contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-bold transition sm:inline-block ${solid ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white text-blue-700 hover:bg-blue-50'}`}>
-            Request a demo
+        <div className="flex shrink-0 items-center gap-2">
+          <a href="#contact" className={`hidden whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition sm:inline-block ${solid ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white text-blue-700 hover:bg-blue-50'}`}>
+            Request a Demo
           </a>
           <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="public-mobile-navigation" aria-expanded={open} onClick={() => setOpen(!open)}
             className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl xl:hidden ${solid ? 'text-slate-900' : 'text-white'}`}>
@@ -256,7 +275,7 @@ function Header() {
             <div className="grid grid-cols-2 gap-2 p-4">
               {mobileNav.map(([id, label]) => (
                 <a key={id} href={`#${id}`} onClick={() => setOpen(false)}
-                  className={`rounded-xl px-4 py-3 text-sm font-semibold ${active === id ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-900'}`}>{label}</a>
+                  className={`rounded-xl px-4 py-3 text-base font-medium ${active === id ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-900'}`}>{label}</a>
               ))}
             </div>
           </motion.nav>
@@ -274,7 +293,8 @@ function Hero() {
   const hasStaffDashboard = uploadedScreens.some((item) => item.title === 'staff-dashboard' && item.device === 'pc');
   const mainShot = hasStaffDashboard ? 'staff-dashboard' : 'customer-home';
   const secondaryShot = hasStaffDashboard ? 'customer-home' : 'staff-dashboard';
-  const hero = { ...HERO, ...useSection('hero', HERO) };
+  const savedHero = useSection('hero', HERO);
+  const hero = { ...HERO, ...savedHero, salesCard: { ...HERO.salesCard, ...savedHero.salesCard } };
   const rotate = hero.rotating?.length ? hero.rotating : HERO.rotating;
   const [w, setW] = useState(0);
   const { scrollY } = useScroll();
@@ -294,7 +314,7 @@ function Hero() {
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
             Hospitality operations platform
           </motion.span>
-          <h1 className="hotel-display mt-5 max-w-[13ch] text-4xl leading-[1.03] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
+          <h1 className="hotel-display mt-5 max-w-[18ch] text-[clamp(1.75rem,3.1vw,3rem)] leading-[1.2] tracking-[-0.025em]">
             {hero.headline.split(' ').map((w, i) => (
               <span key={i} className="mr-[0.18em] inline-block pb-[0.1em] align-bottom">
                 <motion.span className="inline-block" initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>
@@ -324,8 +344,9 @@ function Hero() {
 
         <motion.div className="hotel-hero-visual" style={{ y: yDev }}>
         <motion.div initial={{ opacity: 0, scale: 0.97, y: 26 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }} className="relative mx-auto max-w-[760px] pb-10 pt-4">
-          <div className="hotel-screen-main relative z-10 w-[88%]"><Laptop shot={mainShot} label={mainShot === 'staff-dashboard' ? 'Hotel PMS staff dashboard preview (PC)' : 'Hotel PMS guest website preview (PC)'} /></div>
-          <div className="hotel-screen-secondary absolute bottom-0 right-0 z-20 w-[48%]"><Laptop shot={secondaryShot} label={secondaryShot === 'staff-dashboard' ? 'Hotel PMS staff dashboard preview (PC)' : 'Hotel PMS guest website preview (PC)'} /></div>
+          {hero.salesCard.enabled && <SalesSummaryCard config={hero.salesCard} />}
+          <div className="hotel-screen-main hotel-laptop-float-main relative z-10 w-[88%]"><Laptop shot={mainShot} label={mainShot === 'staff-dashboard' ? 'Hotel PMS staff dashboard preview (PC)' : 'Hotel PMS guest website preview (PC)'} /></div>
+          <div className="hotel-screen-secondary absolute bottom-0 right-0 z-20 w-[48%]"><div className="hotel-laptop-float-secondary"><Laptop shot={secondaryShot} label={secondaryShot === 'staff-dashboard' ? 'Hotel PMS staff dashboard preview (PC)' : 'Hotel PMS guest website preview (PC)'} /></div></div>
         </motion.div>
         </motion.div>
       </div>
@@ -344,7 +365,7 @@ function Clients() {
   const row = [...list, ...list];
   return (
     <section className="bg-white pb-16 pt-6">
-      <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-400">Hotels and hospitality teams</div>
+      <h2 className="mx-4 text-center font-[Poppins,sans-serif] text-base font-normal leading-snug tracking-[0.01em] text-slate-500 sm:text-lg">Trusted by Hotels and Resorts Across Sri Lanka</h2>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
           {row.map((c, i) => (
@@ -366,7 +387,7 @@ function Overview() {
 
   return (
     <section data-section="overview" className={`${WRAP} py-14 md:py-20`}>
-      <SectionTitle id="overview" kicker="Overview" title={<>{BRAND.name} <span className="text-blue-600">platform</span></>}
+      <SectionTitle id="overview" kicker="Overview" title="Serendib Sanctuary by Raxwo (Pvt) Ltd"
         sub="One connected view of the guest journey, from discovery through hotel service and daily operations." />
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map(([emoji, n, l], i) => (
@@ -1075,19 +1096,18 @@ function About() {
   const demoAbout = DEMO_PRICING_ENABLED && savedAbout == null;
   const about = savedAbout ?? (demoAbout ? DEMO_ABOUT : ABOUT);
   const stats = useSection('stats', STATS);
-  const moduleFact = stats.find(([, , label]) => /module/i.test(label));
   const roleFact = stats.find(([, , label]) => /product user role|role value/i.test(label));
-  const facts = [moduleFact && [moduleFact[1], 'Logical business modules'], roleFact && [roleFact[1], 'Product user roles'], ['1', 'Connected platform']].filter(Boolean);
+  const facts = [roleFact ? [roleFact[1], 'Product user roles'] : null, ['1', 'Connected platform'], ['24/7', 'System accessibility']].filter(Boolean);
   const values = Array.isArray(about.values) ? about.values : [];
   return (
     <section id="about" data-section="about" className="hotel-about relative overflow-hidden py-16 md:py-24">
       <div aria-hidden="true" className="hotel-about-pattern absolute inset-0" />
       <div className={`${WRAP} relative`}>
         <header className="mx-auto mb-10 max-w-4xl text-center md:mb-14">
-          <AboutReveal><p className="inline-flex items-center gap-2 rounded-full border border-[#dce5dc] bg-white/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.19em] text-[#52655c] shadow-sm sm:text-xs"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c9a96e]" />The purpose behind our platform</p></AboutReveal>
-          <AboutReveal delay={.06}><h2 className="hotel-display mt-5 text-3xl font-semibold leading-[1.14] tracking-tight text-[#123c32] sm:text-4xl md:text-5xl lg:text-[3.5rem]">Inspired by hospitality.<br /><span className="hotel-about-title-accent">Powered by innovation.</span></h2></AboutReveal>
+          <AboutReveal><p className="inline-flex items-center gap-2 rounded-full border border-[#dce5dc] bg-white/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.19em] text-[#52655c] shadow-sm sm:text-xs"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c9a96e]" />ABOUT US</p></AboutReveal>
+          <AboutReveal delay={.06}><h2 className="dual-section-heading hotel-display mt-5 text-xl font-semibold leading-[1.14] tracking-tight sm:text-2xl md:text-3xl"><span className="section-heading-primary">About </span><span className="section-heading-accent">Raxwo (Pvt) Ltd</span></h2></AboutReveal>
           <motion.span aria-hidden="true" initial={reduceMotion ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : .7, delay: reduceMotion ? 0 : .2, ease: EASE }} className="mx-auto mt-5 block h-[2px] w-16 origin-center rounded-full bg-[#c9a96e]" />
-          <AboutReveal delay={.12}><AboutDescription text={about.about} /></AboutReveal>
+          <AboutReveal delay={.12}><p className="mx-auto mt-4 max-w-3xl text-sm leading-[1.75] text-slate-600 sm:text-base">Raxwo (Pvt) Ltd is a Sri Lankan software company focused on developing modern digital solutions for businesses. Serendib Sanctuary is our comprehensive hospitality management platform, designed to simplify hotel operations, enhance guest experiences, improve operational efficiency, and support business growth.</p></AboutReveal>
         </header>
 
         {values.length > 0 && <div className="hotel-about-bento grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">

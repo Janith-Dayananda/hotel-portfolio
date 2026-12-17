@@ -162,7 +162,7 @@ export const SECTIONS = {
     footerDescription: z.string().max(400).optional(), footerCompanyLogo: z.string().max(600).optional(),
     showFooterCompanyLogo: z.boolean().optional(), seoTitle: str.optional(), seoDescription: z.string().max(300).optional(),
   }),
-  hero: z.object({ headline: str, sub: str, rotating: z.array(str).max(8).optional(), primaryCta: str.optional(), secondaryCta: str.optional() }),
+  hero: z.object({ headline: str, sub: str, rotating: z.array(str).max(8).optional(), primaryCta: str.optional(), secondaryCta: str.optional(), salesCard: z.object({ enabled: z.boolean().default(true), title: z.string().trim().min(1).max(50).default("Today's Sales"), currency: z.enum(["LKR", "USD"]).default("LKR"), amount: z.number().min(0).max(100000000).multipleOf(0.01).default(192500) }).optional() }),
   stats: z.array(tuple3).max(8),
   plans: z
     .array(z.object({ id: str, emoji: str, name: str, description: z.string().max(1200).optional(), lkr: num, usd: num, annualLkr: num.optional(), annualUsd: num.optional(), for: str, features: z.array(str).max(20), popular: z.boolean().optional() }))
