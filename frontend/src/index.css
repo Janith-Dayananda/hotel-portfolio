@@ -84,7 +84,14 @@
 .mobixa-page .hotel-screen-main img, .mobixa-page .hotel-screen-secondary img { object-fit: contain; background: #edf1ec; }
 .mobixa-page .hotel-screen-secondary { transform: translateY(12%); }
 .mobixa-page .hotel-workspaces { background: #f6f5ef; }
-.mobixa-page .hotel-footer { background: #071f1b; }
+.mobixa-page .hotel-footer { border-top: 1px solid rgb(255 255 255 / .08); background: linear-gradient(180deg, #0b100e 0%, #080b0a 100%); font-family: 'Poppins', system-ui, sans-serif; }
+.mobixa-page .hotel-footer-heading { color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.mobixa-page .hotel-footer-link { position: relative; width: fit-content; color: #d1d5d3; font-size: .875rem; line-height: 1.5; transition: color .2s ease; }
+.mobixa-page .hotel-footer-link::after { position: absolute; right: 0; bottom: -.15rem; left: 0; height: 1px; background: #c9a96e; content: ''; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.mobixa-page .hotel-footer-link:hover { color: #e1c68d; }
+.mobixa-page .hotel-footer-link:hover::after, .mobixa-page .hotel-footer-link:focus-visible::after { transform: scaleX(1); }
+.mobixa-page .hotel-footer-link:focus-visible { border-radius: 2px; outline: 2px solid #e1c68d; outline-offset: 4px; }
+.mobixa-page .hotel-footer a:focus-visible { outline-color: #e1c68d; }
 .mobixa-page .hotel-commercial { background: radial-gradient(ellipse at 50% 0%, rgb(220 229 220 / .48), transparent 42%), #f8f6f0; }
 .mobixa-page .hotel-commercial::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: .28; background-image: radial-gradient(#81978b 0.55px, transparent 0.55px); background-size: 18px 18px; mask-image: linear-gradient(to bottom, black, transparent 28%); }
 .mobixa-page .hotel-commercial > div { position: relative; z-index: 1; }
@@ -116,13 +123,13 @@
 .mobixa-page .hotel-about { background: radial-gradient(ellipse at 8% 8%, rgb(232 241 235 / .68), transparent 30%), radial-gradient(ellipse at 95% 35%, rgb(245 237 223 / .58), transparent 32%), #faf9f6; }
 .mobixa-page .hotel-about-pattern { pointer-events: none; opacity: .3; background-image: linear-gradient(90deg, rgb(18 60 50 / .025) 1px, transparent 1px), linear-gradient(rgb(18 60 50 / .025) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, black, transparent 72%); }
 .mobixa-page .hotel-about-title-accent { color: #8b7043; }
-.mobixa-page .hotel-about-bento { grid-auto-rows: minmax(220px, auto); }
+.mobixa-page .hotel-about-bento { max-width: 1280px; margin-inline: auto; }
 .mobixa-page .hotel-about-value { min-width: 0; }
 .mobixa-page .hotel-about-card { border-color: #dce5dc; color: #52655c; background: #fff; box-shadow: 0 22px 58px -48px rgb(18 60 50 / .52); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
 .mobixa-page .hotel-about-card::before { content: ''; position: absolute; z-index: 0; top: 0; left: 1.75rem; width: 3.25rem; height: 2px; background: linear-gradient(90deg, #c9a96e, rgb(201 169 110 / 0)); }
 .mobixa-page .hotel-about-card:hover { transform: translateY(-4px); border-color: rgb(201 169 110 / .62); box-shadow: 0 28px 60px -44px rgb(18 60 50 / .48); }
 .mobixa-page .hotel-about-card h3 { color: #172720; }
-.mobixa-page .hotel-about-card-number { position: absolute; z-index: 0; top: .4rem; right: 1rem; color: rgb(18 60 50 / .055); font-family: var(--hotel-display); font-size: clamp(4.5rem, 10vw, 8rem); font-weight: 600; line-height: 1; letter-spacing: -.08em; pointer-events: none; }
+.mobixa-page .hotel-about-card-number { position: absolute; z-index: 0; top: .7rem; right: 1rem; color: rgb(18 60 50 / .055); font-family: var(--hotel-display); font-size: clamp(3.25rem, 6vw, 5rem); font-weight: 400; line-height: 1; letter-spacing: -.06em; pointer-events: none; }
 .mobixa-page .hotel-about-icon { position: relative; z-index: 1; background: #e8f1eb; color: #123c32; transition: transform .25s ease; }
 .mobixa-page .hotel-about-card:hover .hotel-about-icon { transform: translateY(-2px); }
 .mobixa-page .hotel-about-accent { background: linear-gradient(90deg, #c9a96e, rgb(201 169 110 / .2)); }
@@ -215,21 +222,16 @@
   .mobixa-page .hotel-journey-track, .mobixa-page .hotel-journey-progress { top: 31px; right: 16.6667%; bottom: auto; left: 16.6667%; width: auto; height: 2px; transform-origin: left; }
 }
 @media (min-width: 768px) and (max-width: 1279px) {
-  .mobixa-page .hotel-about-value--story.hotel-about-value--featured-layout { grid-column: span 2; }
+  .mobixa-page .hotel-about-bento { column-gap: 1.5rem; row-gap: 1.5rem; }
 }
-@media (min-width: 1280px) {
-  .mobixa-page .hotel-about-value--story.hotel-about-value--featured-layout { grid-column: span 7; grid-row: span 2; }
-  .mobixa-page .hotel-about-value--story.hotel-about-value--pair-layout { grid-column: span 7; }
-  .mobixa-page .hotel-about-value--story.hotel-about-value--single-layout { grid-column: span 12; }
-  .mobixa-page .hotel-about-value--story:not(.hotel-about-value--featured-layout):not(.hotel-about-value--pair-layout):not(.hotel-about-value--single-layout) { grid-column: span 6; }
-  .mobixa-page .hotel-about-value--mission.hotel-about-value--featured-layout, .mobixa-page .hotel-about-value--vision.hotel-about-value--featured-layout, .mobixa-page .hotel-about-value--mission.hotel-about-value--pair-layout, .mobixa-page .hotel-about-value--vision.hotel-about-value--pair-layout { grid-column: span 5; }
-  .mobixa-page .hotel-about-value--mission:not(.hotel-about-value--featured-layout):not(.hotel-about-value--pair-layout), .mobixa-page .hotel-about-value--vision:not(.hotel-about-value--featured-layout):not(.hotel-about-value--pair-layout) { grid-column: span 6; }
-  .mobixa-page .hotel-about-value--additional { grid-column: span 4; }
+@media (prefers-reduced-motion: reduce) {
+  .mobixa-page .hotel-about-card:hover, .mobixa-page .hotel-about-card:hover .hotel-about-icon { transform: none; }
 }
 @media (min-width: 768px) {
   .mobixa-page section[data-section] { scroll-margin-top: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .mobixa-page .hotel-footer-link, .mobixa-page .hotel-footer-link::after { transition: none; }
   .mobixa-page *, .hotel-admin * { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
@@ -289,3 +291,116 @@
 }
 
 
+
+/* Appearance system: token values are supplied by appearanceThemes.js on each public root. */
+.mobixa-page[data-theme] { color: var(--theme-text); background-color: var(--theme-page-bg) !important; }
+.mobixa-page[data-theme] section:not(.hotel-hero),
+.mobixa-page[data-theme] [data-section] { scroll-margin-top: 5rem; }
+.mobixa-page[data-theme] .hotel-hero { color: var(--theme-hero-text) !important; background: var(--theme-hero-gradient) !important; }
+.mobixa-page[data-theme] .hotel-hero::before { background: radial-gradient(ellipse at 78% 40%, color-mix(in srgb, var(--theme-accent) 18%, transparent), transparent 45%); }
+.mobixa-page[data-theme] .hotel-hero .hotel-eyebrow { color: var(--theme-accent) !important; border-color: color-mix(in srgb, var(--theme-accent) 42%, transparent); }
+.mobixa-page[data-theme] .hotel-hero .hotel-rotating { color: var(--theme-hero-text) !important; border-color: color-mix(in srgb, var(--theme-accent) 54%, transparent); }
+.mobixa-page[data-theme] .hotel-hero .text-blue-100,
+.mobixa-page[data-theme] .hotel-hero .text-blue-200 { color: var(--theme-hero-text-muted) !important; }
+.mobixa-page[data-theme] .hotel-hero .text-white { color: var(--theme-hero-text) !important; }
+.mobixa-page[data-theme] .hotel-hero-primary { color: var(--theme-primary-button-text) !important; background: var(--theme-primary-button-bg) !important; }
+.mobixa-page[data-theme] .hotel-hero-primary:hover { background: var(--theme-hover) !important; }
+.mobixa-page[data-theme] .hotel-header { color: var(--theme-nav-text); }
+.mobixa-page[data-theme] .hotel-header[class*="bg-white/"] { background-color: color-mix(in srgb, var(--theme-nav-bg) 94%, transparent) !important; }
+.mobixa-page[data-theme] .hotel-header [class*="text-blue-"] { color: var(--theme-nav-text) !important; }
+.mobixa-page[data-theme] .hotel-header .hotel-mark { color: var(--theme-icon-color); background: var(--theme-icon-bg); border-color: var(--theme-accent); }
+.mobixa-page[data-theme] .hotel-fact-icon { color: var(--theme-accent) !important; border-color: color-mix(in srgb, var(--theme-accent) 55%, transparent) !important; }
+.mobixa-page[data-theme] .hotel-footer { background: var(--theme-footer-bg) !important; color: var(--theme-footer-text); }
+.mobixa-page[data-theme] .hotel-footer-heading { color: var(--theme-footer-text) !important; }
+.mobixa-page[data-theme] .hotel-footer-link { color: var(--theme-footer-muted) !important; }
+.mobixa-page[data-theme] .hotel-footer-link:hover { color: var(--theme-accent) !important; }
+.mobixa-page[data-theme] .hotel-footer-link::after { background: var(--theme-accent) !important; }
+.mobixa-page[data-theme] .hotel-commercial { background: var(--theme-page-bg) !important; }
+.mobixa-page[data-theme] .hotel-commercial-cta,
+.mobixa-page[data-theme] .hotel-ecosystem { background: var(--theme-hero-gradient) !important; }
+.mobixa-page[data-theme] .hotel-workspaces { background: var(--theme-surface-muted) !important; }
+.mobixa-page[data-theme] .hotel-about-title-accent { color: var(--theme-active) !important; }
+.mobixa-page[data-theme] [class*="from-blue-"] { --tw-gradient-from: var(--theme-primary) var(--tw-gradient-from-position) !important; }
+.mobixa-page[data-theme] [class*="via-blue-"] { --tw-gradient-stops: var(--tw-gradient-from), var(--theme-primary-secondary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+.mobixa-page[data-theme] [class*="to-blue-"] { --tw-gradient-to: var(--theme-primary-secondary) var(--tw-gradient-to-position) !important; }
+.mobixa-page[data-theme] [class*="bg-blue-"] { background-color: var(--theme-primary-secondary) !important; }
+.mobixa-page[data-theme] [class*="text-blue-"] { color: var(--theme-heading) !important; }
+.mobixa-page[data-theme] [class*="border-blue-"] { border-color: var(--theme-border) !important; }
+.mobixa-page[data-theme] [class*="ring-blue-"] { --tw-ring-color: var(--theme-focus-ring) !important; }
+.mobixa-page[data-theme] [class*="text-slate-900"] { color: var(--theme-heading) !important; }
+.mobixa-page[data-theme] [class*="text-slate-700"], .mobixa-page[data-theme] [class*="text-slate-600"] { color: var(--theme-text) !important; }
+.mobixa-page[data-theme] [class*="text-slate-500"] { color: var(--theme-text-muted) !important; }
+.mobixa-page[data-theme] [class*="bg-white"] { background-color: var(--theme-surface) !important; }
+.mobixa-page[data-theme] [class*="bg-slate-50"], .mobixa-page[data-theme] [class*="bg-slate-100"] { background-color: var(--theme-surface-muted) !important; }
+.mobixa-page[data-theme] [class*="border-slate-"] { border-color: var(--theme-border) !important; }
+.mobixa-page[data-theme] [class*="text-[#123c32]"], .mobixa-page[data-theme] [class*="text-[#071f1b]"] { color: var(--theme-heading) !important; }
+.mobixa-page[data-theme] [class*="text-[#52655c]"] { color: var(--theme-text) !important; }
+.mobixa-page[data-theme] [class*="bg-[#123c32]"], .mobixa-page[data-theme] [class*="bg-[#071f1b]"] { background-color: var(--theme-primary) !important; }
+.mobixa-page[data-theme] [class*="border-[#dce5dc]"] { border-color: var(--theme-border) !important; }
+.mobixa-page[data-theme] [class*="bg-[#f5eddf]"] { background-color: var(--theme-surface-muted) !important; }
+.mobixa-page[data-theme] [class*="text-[#8b7043]"] { color: var(--theme-active) !important; }
+.mobixa-page[data-theme] [class*="decoration-[#c9a96e]"] { text-decoration-color: var(--theme-accent) !important; }
+.mobixa-page[data-theme] [class*="focus-visible:outline-[#8b7043]"]:focus-visible { outline-color: var(--theme-focus-ring) !important; }
+.mobixa-page[data-theme] :focus-visible { outline-color: var(--theme-focus-ring); }
+
+.hotel-case-study[data-theme] { color: var(--theme-text); background-color: var(--theme-primary); }
+.hotel-case-study[data-theme] [class~="text-brand"], .hotel-case-study[data-theme] [class~="text-brand-soft"] { color: var(--theme-accent) !important; }
+.hotel-case-study[data-theme] [class~="bg-brand"] { background-color: var(--theme-accent) !important; }
+.hotel-case-study[data-theme] [class*="border-brand"] { border-color: var(--theme-accent) !important; }
+.hotel-case-study[data-theme] [class*="hover:text-brand-soft"]:hover { color: var(--theme-accent) !important; }
+.hotel-case-study[data-theme="ivory-navy"] { color: var(--theme-heading); }
+.hotel-case-study[data-theme="ivory-navy"] .hotel-case-study-light-surface { background: var(--theme-page-bg); }
+
+.appearance-theme-card { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 1rem; background: white; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.appearance-theme-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,.1); }
+.appearance-theme-card:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.appearance-theme-card.is-selected { border-color: #2563eb; box-shadow: 0 0 0 2px #2563eb; }
+.appearance-mini { overflow: hidden; height: 144px; color: var(--theme-hero-text); background: var(--theme-page-bg); font-family: Poppins, sans-serif; }
+.appearance-mini-nav { display: flex; height: 27px; align-items: center; justify-content: space-between; padding: 0 10px; color: var(--theme-nav-text); background: var(--theme-nav-bg); font-size: 7px; font-weight: 600; }
+.appearance-mini-nav i { width: 28px; height: 5px; border-radius: 5px; background: var(--theme-accent); }
+.appearance-mini-hero { display: flex; height: 82px; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 12px; color: var(--theme-hero-text); background: var(--theme-hero-gradient); }
+.appearance-mini-hero small { color: var(--theme-accent); font-size: 5px; letter-spacing: .14em; }
+.appearance-mini-hero b { max-width: 170px; font-size: 11px; font-weight: 500; }
+.appearance-mini-hero span { width: fit-content; border-radius: 9px; padding: 3px 6px; color: var(--theme-primary-button-text); background: var(--theme-primary-button-bg); font-size: 5px; }
+.appearance-mini-cards { display: flex; gap: 5px; padding: 7px 10px; background: var(--theme-page-bg); }
+.appearance-mini-cards i { height: 14px; flex: 1; border: 1px solid var(--theme-border); border-radius: 4px; background: var(--theme-surface); }
+.appearance-mini-footer { height: 8px; background: var(--theme-footer-bg); }
+.appearance-preview-frame { height: 620px; border: 0; background: white; box-shadow: 0 8px 30px rgba(15,23,42,.12); transition: width .2s ease; }
+.appearance-preview-frame.preview-desktop { width: 100%; min-width: 900px; }
+.appearance-preview-frame.preview-tablet { width: 768px; min-width: 768px; }
+.appearance-preview-frame.preview-mobile { width: 375px; min-width: 375px; }
+@media (max-width: 640px) { .appearance-preview-frame { height: 560px; } .appearance-preview-frame.preview-desktop { min-width: 900px; } }
+@media (prefers-reduced-motion: reduce) { .appearance-theme-card { transition: none; } .appearance-theme-card:hover { transform: none; } }
+.mobixa-page[data-theme] .hotel-commercial::before { background-image: radial-gradient(color-mix(in srgb, var(--theme-accent) 35%, transparent) .55px, transparent .55px); }
+.mobixa-page[data-theme] .hotel-screen-main > div:first-child, .mobixa-page[data-theme] .hotel-screen-secondary > div:first-child { border-color: var(--theme-dark-surface); }
+.mobixa-page[data-theme] .hotel-screen-main img, .mobixa-page[data-theme] .hotel-screen-secondary img { background: var(--theme-surface-muted); }
+.mobixa-page[data-theme] .hotel-ecosystem-glow { background: radial-gradient(ellipse at 52% 36%, color-mix(in srgb, var(--theme-accent) 16%, transparent), transparent 38%), radial-gradient(ellipse at 0% 75%, color-mix(in srgb, var(--theme-primary-secondary) 55%, transparent), transparent 42%); }
+.mobixa-page[data-theme] .hotel-ecosystem-core { background: radial-gradient(circle, color-mix(in srgb, var(--theme-accent) 22%, transparent), color-mix(in srgb, var(--theme-dark-surface) 92%, transparent) 69%); }
+.mobixa-page[data-theme] .hotel-ecosystem-link.is-active { stroke: var(--theme-accent); }
+.mobixa-page[data-theme] .hotel-department-node:focus-visible { outline-color: var(--theme-focus-ring); }
+.mobixa-page[data-theme] .hotel-capabilities-band { background: var(--theme-page-bg); border-color: var(--theme-border); }
+.mobixa-page[data-theme] .hotel-capability-card { color: var(--theme-text); background-color: var(--theme-surface); border-color: var(--theme-border); }
+.mobixa-page[data-theme] .hotel-capability-card:hover { border-color: var(--theme-accent); box-shadow: 0 22px 48px -32px var(--theme-shadow); }
+.mobixa-page[data-theme] .hotel-journey-band { background: var(--theme-surface-muted); border-color: var(--theme-border); }
+.mobixa-page[data-theme] .hotel-journey-track { background: color-mix(in srgb, var(--theme-accent) 34%, transparent); }
+.mobixa-page[data-theme] .hotel-journey-progress { background: var(--theme-accent); box-shadow: 0 0 10px color-mix(in srgb, var(--theme-accent) 38%, transparent); }
+.mobixa-page[data-theme] .hotel-journey-node { border-color: var(--theme-border); }
+.mobixa-page[data-theme] .hotel-journey-stage.is-selected .hotel-journey-node { border-color: var(--theme-accent); background: var(--theme-primary-button-bg); color: var(--theme-primary-button-text); box-shadow: 0 0 0 5px color-mix(in srgb, var(--theme-accent) 18%, transparent), 0 12px 24px -14px var(--theme-shadow); }
+.mobixa-page[data-theme] .hotel-journey-stage.is-selected .hotel-journey-card { border-color: var(--theme-accent); box-shadow: 0 22px 48px -32px var(--theme-shadow); }
+.mobixa-page[data-theme] .hotel-journey-preview img { background: var(--theme-surface-muted); }
+.mobixa-page[data-theme] .hotel-about { background: var(--theme-page-bg); }
+.mobixa-page[data-theme] .hotel-about-pattern { background-image: linear-gradient(90deg, color-mix(in srgb, var(--theme-accent) 8%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--theme-accent) 8%, transparent) 1px, transparent 1px); }
+.mobixa-page[data-theme] .hotel-about-card { border-color: var(--theme-border); color: var(--theme-text); background: var(--theme-surface); box-shadow: 0 22px 58px -48px var(--theme-shadow); }
+.mobixa-page[data-theme] .hotel-about-card::before { background: linear-gradient(90deg, var(--theme-accent), color-mix(in srgb, var(--theme-accent) 0%, transparent)); }
+.mobixa-page[data-theme] .hotel-about-card:hover { border-color: var(--theme-accent); box-shadow: 0 28px 60px -44px var(--theme-shadow); }
+.hotel-case-study[data-theme="ivory-navy"] #top { color: var(--theme-hero-text); background: var(--theme-hero-gradient); }
+.hotel-case-study[data-theme="ivory-navy"] #top .text-brand, .hotel-case-study[data-theme="ivory-navy"] #top .text-brand-soft { color: var(--theme-accent-text); }
+.hotel-case-study[data-theme="ivory-navy"] #top .text-mist-400 { color: var(--theme-hero-description); }
+.hotel-case-study[data-theme="ivory-navy"] #top .btn-ghost { color: var(--theme-secondary-button-text); border-color: var(--theme-secondary-button-border); }
+.hotel-case-study[data-theme="ivory-navy"] header { color: var(--theme-nav-text); }
+.hotel-case-study[data-theme="ivory-navy"] header[class*="bg-ink-950/"] { color: var(--theme-nav-text); background: var(--theme-nav-bg); border-color: var(--theme-border); }
+.hotel-case-study[data-theme="ivory-navy"] header .text-mist-100, .hotel-case-study[data-theme="ivory-navy"] header .text-mist-200, .hotel-case-study[data-theme="ivory-navy"] header .text-mist-400 { color: var(--theme-nav-text); }
+.hotel-case-study[data-theme="ivory-navy"] header [class*="bg-mist-100/"] { background-color: color-mix(in srgb, var(--theme-heading) 8%, transparent); }
+.hotel-case-study[data-theme="ivory-navy"] header [class*="border-ink-"] { border-color: var(--theme-control-border); }
+.hotel-case-study[data-theme="ivory-navy"] #mobile-menu { color: var(--theme-heading); background: var(--theme-surface); border-color: var(--theme-border); }
+.hotel-case-study[data-theme="ivory-navy"] #mobile-menu a { color: var(--theme-heading); }

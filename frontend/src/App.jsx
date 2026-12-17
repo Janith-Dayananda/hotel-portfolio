@@ -37,6 +37,8 @@ const PORTFOLIO_SECTIONS = new Set([
 
 function PortfolioSectionRoute() {
   const { section } = useParams();
+  const location = useLocation();
+  const initialRole = new URLSearchParams(location.search).get("role");
 
   useEffect(() => {
     if (PORTFOLIO_SECTIONS.has(section)) {
@@ -47,7 +49,7 @@ function PortfolioSectionRoute() {
   }, [section]);
 
   if (!PORTFOLIO_SECTIONS.has(section)) return <Navigate to="/" replace />;
-  return <Portfolio key={section} section={section} />;
+  return <Portfolio key={`${section}-${initialRole ?? ""}`} section={section} initialRole={initialRole} />;
 }
 
 export default function App() {

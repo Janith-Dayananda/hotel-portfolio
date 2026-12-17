@@ -2,6 +2,9 @@
 export const BRAND = {
   name: 'Hotel PMS', tagline: 'One connected view of the guest journey.', company: '',
   logo: '', icon: '', whatsapp: '', email: '', phone: '', address: '',
+  footerName: 'Serendib Sanctuary',
+  footerDescription: 'Intelligent Hotel Management. Exceptional Guest Experiences.',
+  footerCompanyLogo: '', showFooterCompanyLogo: true,
   seoTitle: 'Hotel PMS | Connected Hotel Operations',
   seoDescription: 'Explore a role-aware hotel management platform for rooms, reservations, guests, dining, events, housekeeping, maintenance, and financial operations.',
 };

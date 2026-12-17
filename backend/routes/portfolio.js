@@ -140,12 +140,28 @@ router.post("/", receive, async (req, res) => {
   res.status(201).json({ item: toDTO(saved.toObject()) });
 });
 
+// Upload a footer company logo to Cloudinary; the returned URL is saved with the
+// rest of the Brand & contact draft through the existing content endpoint.
+router.post("/footer-company-logo", receive, async (req, res) => {
+  if (!req.file) throw new ApiError(400, "Choose a JPG, PNG or WebP company logo");
+  const type = sniffImage(req.file.buffer);
+  if (!type) throw new ApiError(400, "Choose a JPG, PNG or WebP company logo");
+  const publicId = `hotel-portfolio-${crypto.randomUUID()}`;
+  const uploaded = await uploadImageBuffer(req.file.buffer, type, publicId);
+  res.json({ url: uploaded.url });
+});
+
 // ---- editable text sections (prices, plans, stats, ...). Shapes are checked so a bad save cannot break the page.
 const str = z.string().max(600);
 const tuple3 = z.tuple([str, str, str]);
 const num = z.number().min(0).max(100000000).nullable();
 export const SECTIONS = {
-  brand: z.object({ name: str, tagline: str, company: str, whatsapp: str, email: str, phone: str, address: str, seoTitle: str.optional(), seoDescription: z.string().max(300).optional() }),
+  brand: z.object({
+    name: str, tagline: str, company: str, whatsapp: str, email: str, phone: str, address: str,
+    logo: z.string().max(600).optional(), footerName: z.string().max(120).optional(),
+    footerDescription: z.string().max(400).optional(), footerCompanyLogo: z.string().max(600).optional(),
+    showFooterCompanyLogo: z.boolean().optional(), seoTitle: str.optional(), seoDescription: z.string().max(300).optional(),
+  }),
   hero: z.object({ headline: str, sub: str, rotating: z.array(str).max(8).optional(), primaryCta: str.optional(), secondaryCta: str.optional() }),
   stats: z.array(tuple3).max(8),
   plans: z

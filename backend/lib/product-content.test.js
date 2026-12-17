@@ -4,6 +4,8 @@ import { DEFAULT_PROJECT, DEFAULT_SETTINGS } from "./defaults.js";
 import { technologiesFromPortfolioStack } from "./content.js";
 import { ABOUT, BRAND, canUseDemoPricing, CLIENTS, CMS_PLANS, COMPARE, DEMO_COMPARE, DEMO_PLANS, DEMO_PRICING_ENABLED, FAQ, GALLERY, HERO, PLANS, ROLES, STACK, TESTIMONIALS, VIDEOS, VOICE_VIDEOS } from "../../frontend/src/components/mobixa/portfolioData.js";
 import { getPlanPrice } from "../../frontend/src/lib/pricing.js";
+import { configuredEmojiOrNull } from "../../frontend/src/lib/emoji.js";
+import { PortfolioContent } from "../models/PortfolioContent.js";
 import { SECTIONS as portfolioSectionSchemas } from "../routes/portfolio.js";
 
 test("root marketing defaults describe Hotel PMS without fabricated media, customers, or pricing", () => {
@@ -61,6 +63,44 @@ test("pricing and FAQ CMS schemas accept old plans and optional approved annual 
   assert.equal(portfolioSectionSchemas.plans.parse([legacyPlan]).length, 1);
   assert.equal(portfolioSectionSchemas.plans.parse([extendedPlan])[0].annualLkr, 9600);
   assert.equal(portfolioSectionSchemas.faq.parse(FAQ).length, 8);
+});
+
+test("pricing plan schema preserves independent Unicode emoji values", () => {
+  const plans = [
+    { id: "essential", emoji: "🌱", name: "Essential", lkr: 1000, usd: null, for: "Small hotels", features: [] },
+    { id: "professional", emoji: "👩🏽‍💻", name: "Professional", lkr: 2000, usd: null, for: "Growing hotels", features: [] },
+    { id: "enterprise", emoji: "👨‍👩‍👧‍👦", name: "Enterprise", lkr: null, usd: null, for: "Hotel groups", features: [] },
+  ];
+  assert.deepEqual(portfolioSectionSchemas.plans.parse(plans).map(({ emoji }) => emoji), plans.map(({ emoji }) => emoji));
+  const serialized = new PortfolioContent({ key: "hotel-pms", sections: { plans } }).toObject();
+  assert.deepEqual(serialized.sections.plans.map(({ emoji }) => emoji), plans.map(({ emoji }) => emoji));
+  assert.equal(configuredEmojiOrNull("👩🏽‍💻"), "👩🏽‍💻");
+  assert.equal(configuredEmojiOrNull("👨‍👩‍👧‍👦"), "👨‍👩‍👧‍👦");
+  assert.equal(configuredEmojiOrNull("⚧️"), "⚧️");
+  assert.equal(configuredEmojiOrNull("🇱🇰"), "🇱🇰");
+  assert.equal(configuredEmojiOrNull("1️⃣"), "1️⃣");
+  assert.equal(configuredEmojiOrNull("not an emoji 🌱"), null);
+  assert.equal(configuredEmojiOrNull(""), null);
+});
+
+test("Brand & contact schema remains backward compatible with footer branding fields", () => {
+  const legacyBrand = { ...BRAND };
+  delete legacyBrand.footerName;
+  delete legacyBrand.footerDescription;
+  delete legacyBrand.footerCompanyLogo;
+  delete legacyBrand.showFooterCompanyLogo;
+  assert.equal(portfolioSectionSchemas.brand.parse(legacyBrand).name, BRAND.name);
+
+  const configured = portfolioSectionSchemas.brand.parse({
+    ...BRAND,
+    footerName: "Serendib Sanctuary",
+    footerDescription: "Intelligent Hotel Management. Exceptional Guest Experiences.",
+    footerCompanyLogo: "https://res.cloudinary.com/example/image/upload/raxwo.png",
+    showFooterCompanyLogo: true,
+  });
+  assert.equal(configured.footerName, "Serendib Sanctuary");
+  assert.equal(configured.showFooterCompanyLogo, true);
+  assert.match(configured.footerCompanyLogo, /^https:\/\//);
 });
 
 test("Product Facts validation preserves standard and multi-codepoint Unicode emoji", () => {

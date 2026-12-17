@@ -1,6 +1,6 @@
 // Names, help text and icons for everything an admin can edit, shared by the dashboard and the content screen.
 export const META = {
-  brand: ["Brand & contact", "Hotel PMS product name, tagline, approved contact details, and root marketing page metadata.", "info"],
+  brand: ["Brand & contact", "Product identity, footer branding and company logo, approved contact details, and root marketing page metadata.", "info"],
   hero: ["Home headline", "Headline, intro, rotating workflow lines, and call to action labels at the top of the Hotel PMS marketing site.", "text"],
   stats: ["Product facts", "Source-verified product statistics shown under the overview. Avoid customer or commercial performance claims.", "chart"],
   plans: ["Pricing plans", "Enter approved monthly and optional annual LKR/USD prices only. Development demonstration prices are never the CMS fallback.", "tag"],

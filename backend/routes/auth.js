@@ -44,7 +44,7 @@ router.post("/login", async (req, res) => {
     throw new ApiError(
       nowBlocked ? 429 : 401,
       nowBlocked
-        ? "Too many failed attempts. Sign-in is paused for 15 minutes."
+        ? "Too many failed attempts. Sign-in is paused for 1 minute."
         : "Incorrect email or password",
     );
   }

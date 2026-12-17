@@ -4,6 +4,7 @@ const LoginAttemptSchema = new Schema({
   count: { type: Number, default: 0 },
   windowStart: { type: Date, default: () => new Date() },
   blockedUntil: { type: Date, default: null },
+  blockedAt: { type: Date, default: null },
   // Mongo removes the record automatically after this time.
   expiresAt: { type: Date, required: true, index: { expireAfterSeconds: 0 } },
 });

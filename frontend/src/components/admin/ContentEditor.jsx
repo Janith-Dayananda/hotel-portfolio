@@ -7,6 +7,8 @@ import { useToast } from "./Toast";
 
 // A tiny schema language: obj / list (of objects) / rows (of [a, b, c] tuples) plus a few leaf types.
 const text = (k, label, hint) => ({ t: "text", k, label, hint });
+const companyLogo = (k, label, hint) => ({ t: "companyLogo", k, label, hint });
+const heading = (label, hint) => ({ t: "heading", label, hint });
 const area = (k, label, hint) => ({ t: "area", k, label, hint });
 const lines = (k, label, hint) => ({ t: "lines", k, label, hint });
 const num = (k, label, hint) => ({ t: "num", k, label, hint });
@@ -24,7 +26,18 @@ const moduleFields = [
 export const SECTIONS = {
   brand: {
     fallback: BRAND,
-    schema: obj([text("name", "Product name"), text("tagline", "Tagline"), text("company", "Company name (only if approved)"), text("whatsapp", "WhatsApp number", "Country code, no plus sign. Leave blank if not approved."), text("phone", "Phone (shown on the page)"), text("email", "Contact email"), text("address", "Location (only if approved)"), text("seoTitle", "Marketing page title"), area("seoDescription", "Marketing page description")]),
+    schema: obj([
+      text("name", "Product name"), text("logo", "Product logo URL", "Optional logo shown in the main header and footer."),
+      text("tagline", "Tagline"), text("company", "Company name (only if approved)"),
+      heading("Footer Branding", "These fields affect the footer only; the main website header keeps its existing product name."),
+      text("footerName", "Footer display name", "Short footer name; this does not change the main website header."),
+      area("footerDescription", "Footer description"),
+      companyLogo("footerCompanyLogo", "Footer company logo", "Upload a transparent JPG, PNG or WebP (up to 2 MB). The built-in official Raxwo logo is used when no custom logo is selected."),
+      bool("showFooterCompanyLogo", "Show the company logo in the footer"),
+      text("whatsapp", "WhatsApp number", "Country code, no plus sign. Leave blank if not approved."),
+      text("phone", "Phone (shown on the page)"), text("email", "Contact email"), text("address", "Location (only if approved)"),
+      text("seoTitle", "Marketing page title"), area("seoDescription", "Marketing page description"),
+    ]),
   },
   hero: { fallback: HERO, schema: obj([area("headline", "Headline"), area("sub", "Intro text"), lines("rotating", "Rotating product lines", "One line at a time."), text("primaryCta", "Primary call to action"), text("secondaryCta", "Secondary call to action")]) },
   stats: { fallback: STATS, schema: rows(null, "Numbers", ["Emoji", "Value", "Label"], ["", "", ""], false, "number") },
@@ -71,7 +84,67 @@ function Labeled({ label, hint, children }) {
   );
 }
 
+function CompanyLogoField({ label, hint, value, onChange }) {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  const [previewFailed, setPreviewFailed] = useState(false);
+  const previewSrc = previewFailed ? "/raxwo-logo.png" : (value || "/raxwo-logo.png");
+
+  async function upload(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 2 * 1024 * 1024) {
+      setError("Choose a JPG, PNG or WebP image up to 2 MB.");
+      return;
+    }
+
+    setUploading(true);
+    setError("");
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const response = await fetch("/api/admin/portfolio/footer-company-logo", {
+        method: "POST", body, credentials: "same-origin",
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) window.location.href = "/admin/login";
+      if (!response.ok) throw new Error(data.error ?? "Could not upload the company logo");
+      setPreviewFailed(false);
+      onChange(data.url);
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : "Could not upload the company logo");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="text-sm font-medium text-slate-700">{label}</span>
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="flex h-16 w-48 items-center justify-start rounded-lg bg-[#080b0a] px-3">
+          <img src={previewSrc} alt="Raxwo — Next Level Tech logo preview" onError={() => setPreviewFailed(true)} className="max-h-12 max-w-full object-contain object-left" />
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="btn-admin-ghost relative cursor-pointer focus-within:ring-2 focus-within:ring-blue-600">
+            <Icon name="upload" size={16} /> {uploading ? "Uploading…" : value ? "Replace logo" : "Upload logo"}
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={uploading} className="sr-only" aria-label="Upload or replace footer company logo" />
+          </label>
+          {value && <button type="button" disabled={uploading} onClick={() => { setPreviewFailed(false); onChange(""); setError(""); }} className="btn-admin-ghost">Use official logo</button>}
+          <span className="text-xs text-slate-500">{value ? "Custom logo staged" : "Built-in Raxwo logo"}</span>
+        </div>
+      </div>
+      {hint && <span className="text-xs text-slate-500">{hint}</span>}
+      {value && <p className="text-xs font-medium text-emerald-700">Save changes to publish the selected logo.</p>}
+      {error && <p role="alert" className="text-xs font-medium text-red-600">{error}</p>}
+    </div>
+  );
+}
+
 function Leaf({ node, value, onChange }) {
+  if (node.t === "companyLogo")
+    return <CompanyLogoField label={node.label} hint={node.hint} value={value ?? ""} onChange={onChange} />;
   if (node.t === "bool")
     return (
       <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
@@ -100,11 +173,13 @@ function Leaf({ node, value, onChange }) {
 }
 
 function Node({ node, value, onChange }) {
+  if (node.t === "heading")
+    return <div className="border-t border-slate-200 pt-4"><h3 className="text-sm font-semibold text-slate-900">{node.label}</h3>{node.hint && <p className="mt-1 text-xs text-slate-500">{node.hint}</p>}</div>;
   if (node.t === "obj")
     return (
       <div className="grid gap-4 sm:grid-cols-2">
         {node.fields.map((f) => (
-          <div key={f.k} className={f.t === "area" || f.t === "lines" || f.t === "pairs" || f.t === "list" || f.t === "rows" ? "sm:col-span-2" : ""}>
+          <div key={f.k ?? f.label} className={f.t === "heading" || f.t === "area" || f.t === "lines" || f.t === "pairs" || f.t === "list" || f.t === "rows" || f.t === "companyLogo" ? "sm:col-span-2" : ""}>
             <Node node={f} value={value?.[f.k]} onChange={(v) => onChange({ ...value, [f.k]: v })} />
           </div>
         ))}
@@ -162,9 +237,10 @@ function Rows({ node, value, onChange }) {
 
 /** Drops blank lines and blank pairs before saving. */
 function strip(node, v) {
+  if (node.t === "heading") return undefined;
   if (node.t === "lines") return (v ?? []).map((x) => x.trim()).filter(Boolean);
   if (node.t === "pairs") return (v ?? []).filter(([a, b]) => a || b);
-  if (node.t === "obj") return Object.fromEntries(node.fields.map((f) => [f.k, strip(f, v?.[f.k])]));
+  if (node.t === "obj") return Object.fromEntries(node.fields.filter((f) => f.t !== "heading").map((f) => [f.k, strip(f, v?.[f.k])]));
   if (node.t === "list") return (v ?? []).map((item) => strip({ t: "obj", fields: node.fields }, item));
   return v;
 }
@@ -174,8 +250,9 @@ export function ContentEditor({ section, onDirty }) {
   const toast = useToast();
   const cfg = SECTIONS[section];
   const saved = content[section];
-  const [draft, setDraft] = useState(() => clone(saved ?? cfg.fallback));
-  const [base, setBase] = useState(() => JSON.stringify(strip(cfg.schema, clone(saved ?? cfg.fallback))));
+  const initial = section === "brand" ? { ...cfg.fallback, ...(saved ?? {}) } : (saved ?? cfg.fallback);
+  const [draft, setDraft] = useState(() => clone(initial));
+  const [base, setBase] = useState(() => JSON.stringify(strip(cfg.schema, clone(initial))));
   const [busy, setBusy] = useState(false);
   const dirty = JSON.stringify(strip(cfg.schema, draft)) !== base;
 
